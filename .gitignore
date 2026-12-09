@@ -1,0 +1,59 @@
+# =========================
+# Dependencies & Virtualenvs
+# =========================
+frontend/node_modules/
+backend/venv/
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+
+# =========================
+# Build Artifacts & Binaries
+# =========================
+frontend/.next/
+frontend/out/
+frontend/tsconfig.tsbuildinfo
+backend_cpp/build/
+neuropain_c_core/build/
+*.o
+*.so
+*.so.*
+*.a
+
+# =========================
+# Large Downloaded Model Weights (>100MB blobs)
+# Re-downloaded via: backend/venv/bin/python scripts/download_models.py
+# =========================
+backend/models_cache/
+
+# =========================
+# Local Databases, Captures & Privacy Data
+# =========================
+backend/neuropain_history.db
+backend/neuropain_history.db-wal
+backend/neuropain_history.db-shm
+backend/depth_snapshots/
+*.db
+*.sqlite
+*.sqlite3
+
+# =========================
+# Environment Secrets & API Keys
+# =========================
+.env
+.env.local
+.env.*.local
+
+# =========================
+# Logs, OS & Editor Junk
+# =========================
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+.vscode/
+.idea/

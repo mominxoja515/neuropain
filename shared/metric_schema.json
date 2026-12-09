@@ -1,0 +1,70 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://neuropain.local/schemas/metric_schema.json",
+  "title": "NeuroPainMetricEnvelope",
+  "version": "1.0.0",
+  "type": "object",
+  "required": [
+    "metric",
+    "value",
+    "unit",
+    "timestamp_ms",
+    "confidence",
+    "quality_flags",
+    "source"
+  ],
+  "properties": {
+    "metric": {
+      "type": "string",
+      "minLength": 1
+    },
+    "value": {
+      "type": ["number", "null"]
+    },
+    "delta_from_baseline": {
+      "type": ["number", "null"]
+    },
+    "unit": {
+      "type": "string"
+    },
+    "timestamp_ms": {
+      "type": "number",
+      "minimum": 0
+    },
+    "confidence": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "quality_flags": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": [
+          "low_color_fidelity",
+          "wb_drift",
+          "ae_drift",
+          "high_motion",
+          "specular_glare",
+          "occluded",
+          "low_fps_nyquist",
+          "no_baseline",
+          "offline_fallback",
+          "v4l2_unavailable",
+          "background_oscillation",
+          "low_pixel_count"
+        ]
+      }
+    },
+    "source": {
+      "type": "string",
+      "enum": ["cpp20_engine", "offline_fallback"]
+    },
+    "region": {
+      "type": ["string", "null"]
+    },
+    "baseline_profile_id": {
+      "type": ["string", "null"]
+    }
+  }
+}
